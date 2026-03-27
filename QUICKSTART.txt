@@ -1,0 +1,141 @@
+╔════════════════════════════════════════════════════════════╗
+║             OLLAMA + CLAUDE - QUICK START                   ║
+║          Seu ambiente containerizado pronto!                ║
+╚════════════════════════════════════════════════════════════╝
+
+🚀 COMEÇAR IMEDIATAMENTE:
+
+  cd docker
+
+  # Opção 1 - Interface Interativa (Recomendado)
+  chmod +x quickstart.sh
+  ./quickstart.sh
+
+  # Opção 2 - Usar Makefile
+  make start
+  make pull model=neural-chat
+
+  # Opção 3 - Docker Compose Direto
+  docker-compose up -d
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 COMANDOS ESSENCIAIS:
+
+  make help              # Ver todos os comandos
+  make start             # Iniciar OLLAMA
+  make stop              # Parar OLLAMA
+  make status            # Ver status
+  make logs              # Ver logs em tempo real
+  make pull model=neural-chat    # Baixar modelo
+  make list              # Listar modelos
+  make stats             # Monitorar recursos
+  make test              # Testar conectividade
+  
+  ou use o script:
+  
+  ./manage.sh            # Menu interativo
+  ./manage.sh start      # Iniciar
+  ./manage.sh status     # Status
+  ./manage.sh pull neural-chat   # Baixar modelo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔌 API OLLAMA:
+
+  URL: http://localhost:11434
+  
+  Testar:
+    curl http://localhost:11434/api/tags
+  
+  Chat simples:
+    curl -X POST http://localhost:11434/api/chat \
+      -d '{"model":"neural-chat","messages":[{"role":"user","content":"Oi"}]}'
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🐍 USAR COM PYTHON:
+
+  pip install requests
+  
+  python3 ollama_client.py
+
+  Ou integrar no seu código:
+  
+    from ollama_client import OLLAMAClient
+    
+    client = OLLAMAClient()
+    resposta = client.chat("Olá, como vai?", model="neural-chat")
+    print(resposta)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 ARQUIVOS:
+
+  docker-compose.yml     - Configuração principal do container
+  manage.sh              - Script de gerenciamento (interativo)
+  Makefile               - Comandos make para facilitar uso
+  README.md              - Documentação completa
+  .env.example           - Configurações de exemplo
+  ollama_client.py       - Client Python para integração
+  quickstart.sh          - Script de inicialização rápida
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️ CONFIGURAÇÃO OTIMIZADA:
+
+  • 4 CPUs (ajustável)
+  • 16GB RAM (ajustável)
+  • Suporte GPU NVIDIA (opcional)
+  • Health check automático
+  • Reinicialização automática
+  • Volumes persistentes
+
+  Para máquinas com menos recursos, edite docker-compose.yml
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 FLUXO TÍPICO:
+
+  1. cd docker
+  2. make start                          # Iniciar serviço
+  3. make pull model=neural-chat         # Baixar modelo
+  4. make test                           # Testar API
+  5. python3 ollama_client.py            # Usar em Python
+  6. make stop                           # Parar quando terminar
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🆘 TROUBLESHOOTING:
+
+  • Porta 11434 em uso?
+    → Matando processo: lsof -i :11434 | kill -9 <PID>
+    → Ou altere porta em docker-compose.yml
+  
+  • "docker: command not found"
+    → Instale Docker: https://docs.docker.com/install/
+  
+  • Serviço não inicia?
+    → Verifique espaço: df -h
+    → Verifique logs: docker-compose logs ollama
+  
+  • Lento demais?
+    → Reduz CPU/RAM em docker-compose.yml
+    → Verifique: make stats
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 MAIS INFORMAÇÕES:
+
+  Leia: docker/README.md
+  
+  Modelos disponíveis:
+    • neural-chat (recomendado)
+    • mistral
+    • llama2
+    • dolphin-mixtral
+    • orca2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ TUDO PRONTO! Divirta-se desenvolvendo com IA! 🚀

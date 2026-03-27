@@ -1,0 +1,75 @@
+version: '3.9'
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-dev-server
+    
+    # Portas expostas
+    ports:
+      - "11434:11434"  # API do OLLAMA
+    
+    # Volumes para persistência de modelos e dados
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./models:/root/.ollama/models
+      - ./config:/app/config
+    
+    # Variáveis de ambiente otimizadas
+    environment:
+      - OLLAMA_DEBUG=1                        # Debug ativo para desenvolvimento
+      - OLLAMA_NUM_PARALLEL=4                 # Paralelismo de requisições
+      - OLLAMA_NUM_GPU=1                      # GPUs disponíveis (ajustar conforme hardware)
+      - OLLAMA_LOAD_TIMEOUT=300               # Timeout de carregamento (segundos)
+      - OLLAMA_KEEP_ALIVE=5m                  # Manter modelo na memória
+      - OLLAMA_HOST=0.0.0.0:11434            # Host acessível externamente
+    
+    # Recursos alocados (ajustar conforme seu hardware)
+    deploy:
+      resources:
+        limits:
+          cpus: '4'                           # Máximo 4 CPUs
+          memory: 16G                         # Máximo 16GB de RAM
+        reservations:
+          cpus: '2'                           # Reserva 2 CPUs
+          memory: 8G                          # Reserva 8GB de RAM
+    
+    # Health check para verificar se o serviço está pronto
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:11434/api/tags']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    # Reinicialização automática em caso de falha
+    restart: unless-stopped
+    
+    # Rede customizada
+    networks:
+      - dev-network
+    
+    # Modo privilegiado para acesso GPU (se necessário)
+    # Descomente a linha abaixo se precisar de acesso direto ao GPU
+    # privileged: true
+    
+    # Device mapping para GPU (NVIDIA - descomente se usar GPU NVIDIA)
+    # devices:
+    #   - /dev/nvidia0:/dev/nvidia0
+    #   - /dev/nvidiactl:/dev/nvidiactl
+    #   - /dev/nvidia-uvm:/dev/nvidia-uvm
+
+volumes:
+  ollama_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./ollama_data
+
+networks:
+  dev-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

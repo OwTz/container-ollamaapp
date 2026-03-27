@@ -1,0 +1,38 @@
+# Docker volumes (dados locais)
+ollama_data/
+models/
+config/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Docker related
+.dockerignore
+
+# Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Python
+venv/
+env/
+.Python
